@@ -1,0 +1,11 @@
+services:
+  home-web:
+    container_name: home-web
+    image: nginx:alpine
+    restart: unless-stopped
+    network_mode: host           # necesario para llegar a Frigate (API solo en 127.0.0.1:5000)
+    env_file: .env
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./public:/usr/share/nginx/html:ro
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro

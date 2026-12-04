@@ -1,0 +1,22 @@
+server {
+    listen ${HOME_PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # config.json y la web cambian a menudo: que el navegador no los cachee
+    add_header Cache-Control "no-cache";
+
+    # Home Assistant: el token se añade aquí, nunca viaja al navegador
+    location /api/ha/ {
+        proxy_pass ${HA_URL}/api/;
+        proxy_set_header Authorization "Bearer ${HA_TOKEN}";
+        proxy_set_header Host $host;
+    }
+
+    # Frigate: API interna sin autenticación (solo lectura desde la home)
+    location /api/frigate/ {
+        limit_except GET { deny all; }
+        proxy_pass http://127.0.0.1:5000/;
+    }
+}

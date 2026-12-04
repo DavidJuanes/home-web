@@ -1,0 +1,26 @@
+{
+  "nombre": "David",
+  "sensores": [
+    { "entity": "sensor.salon_temperature", "label": "Salón", "icon": "🌡️", "unit": "°C" },
+    { "entity": "sensor.salon_humidity", "label": "Humedad", "icon": "💧", "unit": "%" },
+    { "entity": "sensor.potencia_casa", "label": "Consumo", "icon": "⚡", "unit": "W" },
+    { "entity": "binary_sensor.puerta_entrada", "label": "Puerta", "icon": "🚪", "on": "Abierta", "off": "Cerrada" },
+    { "entity": "light.salon", "label": "Luz salón", "icon": "💡", "on": "Encendida", "off": "Apagada" }
+  ],
+  "frigate": { "camaras": ["salon"], "refresco": 30 },
+  "grupos": [
+    {
+      "titulo": "Casa",
+      "enlaces": [
+        { "nombre": "Home Assistant", "url": "http://192.168.0.10:8123", "icon": "🏠" },
+        { "nombre": "Frigate", "url": "https://localhost:8971", "icon": "📹" }
+      ]
+    },
+    {
+      "titulo": "Homelab",
+      "enlaces": [
+        { "nombre": "Router", "url": "http://192.168.0.1", "icon": "📡" }
+      ]
+    }
+  ]
+}
