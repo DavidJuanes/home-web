@@ -12,6 +12,11 @@ server {
         proxy_pass ${HA_URL}/api/;
         proxy_set_header Authorization "Bearer ${HA_TOKEN}";
         proxy_set_header Host $host;
+        # HA rechaza (400) peticiones con X-Forwarded-* si el proxy no está en trusted_proxies
+        proxy_set_header X-Forwarded-For "";
+        proxy_set_header X-Forwarded-Host "";
+        proxy_set_header X-Forwarded-Proto "";
+        proxy_set_header X-Real-IP "";
     }
 
     # Frigate: API interna sin autenticación (solo lectura desde la home)

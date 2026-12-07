@@ -1,26 +1,90 @@
 {
   "nombre": "David",
-  "sensores": [
-    { "entity": "sensor.salon_temperature", "label": "Salón", "icon": "🌡️", "unit": "°C" },
-    { "entity": "sensor.salon_humidity", "label": "Humedad", "icon": "💧", "unit": "%" },
-    { "entity": "sensor.potencia_casa", "label": "Consumo", "icon": "⚡", "unit": "W" },
-    { "entity": "binary_sensor.puerta_entrada", "label": "Puerta", "icon": "🚪", "on": "Abierta", "off": "Cerrada" },
-    { "entity": "light.salon", "label": "Luz salón", "icon": "💡", "on": "Encendida", "off": "Apagada" }
-  ],
-  "frigate": { "camaras": ["salon"], "refresco": 30 },
+  "frigate": {
+    "max": 8,
+    "refresco": 60,
+    "enlace": "https://{host}:8971/review"
+  },
   "grupos": [
-    {
-      "titulo": "Casa",
-      "enlaces": [
-        { "nombre": "Home Assistant", "url": "http://192.168.0.10:8123", "icon": "🏠" },
-        { "nombre": "Frigate", "url": "https://localhost:8971", "icon": "📹" }
-      ]
-    },
     {
       "titulo": "Homelab",
       "enlaces": [
-        { "nombre": "Router", "url": "http://192.168.0.1", "icon": "📡" }
+        {
+          "nombre": "Home Assistant",
+          "url": "http://192.168.4.2:8123",
+          "icon": "icons/home-assistant.svg"
+        },
+        {
+          "nombre": "Frigate",
+          "url": "https://{host}:8971",
+          "icon": "icons/frigate.svg"
+        },
+        {
+          "nombre": "UniFi",
+          "url": "https://192.168.10.1",
+          "icon": "icons/unifi.svg"
+        },
+        {
+          "nombre": "Uptime Kuma",
+          "url": "https://ha-status.duckdns.org/status/all",
+          "icon": "icons/uptime-kuma.svg"
+        }
       ]
+    }
+  ],
+  "resumen": [
+    {
+      "entity": "sensor.salon_temperatura",
+      "label": "Casa",
+      "icon": "thermometer",
+      "unit": "°C",
+      "principal": true
+    },
+    {
+      "entity": "sensor.alfonso_ix_temperatura_exterior",
+      "label": "Exterior",
+      "icon": "cloud-sun",
+      "unit": "°C"
+    },
+    {
+      "entity": "sensor.consumo_total_casa_potencia",
+      "label": "Consumo",
+      "icon": "zap",
+      "unit": "W"
+    }
+  ],
+  "personas": [
+    {
+      "entity": "person.david",
+      "nombre": "David"
+    },
+    {
+      "entity": "person.ame",
+      "nombre": "Ame"
+    },
+    {
+      "entity": "person.saul",
+      "nombre": "Saúl"
+    }
+  ],
+  "alertas": [
+    {
+      "entity": "binary_sensor.sensor_puerta_entrada_contact",
+      "label": "Puerta de entrada abierta",
+      "icon": "door",
+      "normal": "off"
+    },
+    {
+      "entity": "lock.portal_lock",
+      "label": "Portal sin cerrar",
+      "icon": "lock",
+      "normal": "locked"
+    },
+    {
+      "entity": "lock.lock_ultra_bd",
+      "label": "Cerradura de casa abierta",
+      "icon": "key",
+      "normal": "locked"
     }
   ]
 }

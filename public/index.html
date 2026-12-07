@@ -3,22 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   <title>Home</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div>
-      <h1 id="saludo"></h1>
+  <div class="wrap">
+    <header>
+      <div id="hora" aria-live="off"></div>
       <p id="fecha"></p>
-    </div>
-    <div id="hora"></div>
-  </header>
-  <main>
-    <section><h2>Casa</h2><div id="sensores" class="tiles"></div></section>
-    <section id="frigate-sec" hidden><h2>Cámaras</h2><div id="camaras" class="cams"></div></section>
-    <div id="grupos"></div>
-  </main>
+      <h1 id="saludo"></h1>
+    </header>
+    <form id="buscar" action="https://www.google.com/search" method="get" role="search">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" name="q" placeholder="Buscar en Google" aria-label="Buscar en Google" autocomplete="off" autofocus>
+    </form>
+    <main>
+      <div id="resumen"></div>
+      <div id="alertas"></div>
+      <div id="grupos"></div>
+      <section id="frigate-sec" hidden><h2 id="revision-titulo">Por revisar</h2><div id="camaras" class="cams"></div></section>
+    </main>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
